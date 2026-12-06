@@ -110,6 +110,10 @@ h1:focus { outline: none; }
 .status { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 6px 32px 0 38px; font-size: 16px; font-weight: 700; pointer-events: none; }
 .app.scrolled .status { background: rgba(250, 247, 242, .94); box-shadow: 0 1px 0 var(--line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 .status { transition: background .2s, box-shadow .2s; }
+/* Round the blurred bar with the screen: backdrop-filter is not clipped by the
+   rounded overflow of .app, so without this its square corners poke out. */
+.status { border-top-left-radius: inherit; border-top-right-radius: inherit; }
+.app { clip-path: inset(0 round 48px); }
 .status-icons { display: flex; gap: 4px; }
 .status-icons i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
 .screen { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding-top: 54px; }
@@ -510,7 +514,7 @@ input[type="text"]:focus, textarea:focus { border-color: var(--blue); outline: n
   .side { display: none; }
   .device { width: 100vw; height: 100vh; height: 100dvh; padding: 0; border-radius: 0; box-shadow: none; background: var(--bg); }
   .island, .status { display: none; }
-  .app { border-radius: 0; }
+  .app { border-radius: 0; clip-path: none; }
   .screen { padding-top: env(safe-area-inset-top); }
   .screen-inner { padding-top: 1em; }
   .home-hero { margin-top: -1em; padding-top: 1.8em; }
