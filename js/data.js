@@ -105,86 +105,95 @@ const PEOPLE = {
   },
 };
 
-/* scope: 'campus' = this campus only, 'all' = across Sunrise */
+/* scope: 'campus' = this campus only, 'all' = across Sunrise.
+   photo / cover files live in assets/photos/. Missing files fall back gracefully. */
 const CIRCLES = {
   supper: {
-    name: 'Supper Club', scope: 'campus', color: '#C2571A', letter: 'S',
+    name: 'Supper Club', scope: 'campus', color: '#C2571A', icon: 'pot', cover: 'cover-supper.jpg',
     about: 'We cook for each other. One host, everyone brings a dish and the story behind it.',
-    here: 14, across: null, members: ['dolores', 'joan'],
+    here: 14, across: null, members: ['dolores', 'joan', 'grace'],
     tag: 'Cooking for a crowd',
     gathering: 'g-potluck',
     posts: [
-      { by: 'dolores', ago: '2 hours ago', text: 'Making my mother’s arroz con gandules for Thursday. The recipe card is from 1962 and half of it is in pencil.', more: 6 },
-      { by: 'joan', ago: 'Yesterday', text: 'Bringing Door County cherry pie. Ask me about the summer the cherries froze.', more: 4 },
+      { by: 'dolores', ago: '2 hours ago', text: 'Making my mother’s arroz con gandules for Thursday. The recipe card is from 1962 and half of it is in pencil.', more: 6,
+        photo: 'post-arroz.jpg', alt: 'A pot of yellow rice with pigeon peas next to a worn handwritten recipe card' },
+      { by: 'joan', ago: 'Yesterday', text: 'Bringing Door County cherry pie. Ask me about the summer the cherries froze.', more: 4,
+        photo: 'post-cherry-pie.jpg', alt: 'A homemade lattice cherry pie on a kitchen counter' },
     ],
   },
   road: {
-    name: 'Road Stories', scope: 'all', color: '#1F5E8C', letter: 'R',
+    name: 'Road Stories', scope: 'all', color: '#1F5E8C', icon: 'compass', cover: 'cover-road.jpg',
     about: 'For anyone who has spent time on the road: RVs, motorcycles, long drives. Trade stories, maps and favorite stops.',
     here: 9, across: { members: 212, campuses: 31 }, members: ['ray', 'marion'],
     tag: 'National parks',
     gathering: 'g-campfire',
     posts: [
-      { by: 'marion', ago: '3 hours ago', text: 'Campfire night at Ann Arbor on Saturday, Jan 16. Bring one photo from a place you stumbled upon. I’ll have cocoa.', more: 11 },
-      { by: 'ray', ago: '2 days ago', text: 'Found a tiny diner outside Moab in ’09 that only opened when the owner felt like it. We stayed 11 days waiting for pie.', more: 15 },
+      { by: 'marion', ago: '3 hours ago', text: 'Campfire night at Ann Arbor on Saturday, Jan 16. Bring one photo from a place you stumbled upon. I’ll have cocoa.', more: 11,
+        photo: 'post-campfire.jpg', alt: 'A fire pit glowing in a courtyard at dusk with mugs of cocoa on a ledge' },
+      { by: 'ray', ago: '2 days ago', text: 'Found a tiny diner outside Moab in ’09 that only opened when the owner felt like it. We stayed 11 days waiting for pie.', more: 15,
+        photo: 'post-moab-diner.jpg', alt: 'A small roadside diner among red desert rocks, with a motor coach parked out front' },
     ],
   },
   greatlakes: {
-    name: 'Great Lakes People', scope: 'all', color: '#1F7A80', letter: 'G',
+    name: 'Great Lakes People', scope: 'all', color: '#1F7A80', icon: 'wave', cover: 'cover-greatlakes.jpg',
     about: 'Grew up on a lake, summered on one, or just miss one. Photos, memories and the occasional fish fry.',
     here: 3, across: { members: 86, campuses: 12 }, members: ['joan', 'marion', 'samuel'],
     tag: 'Great Lakes',
     gathering: null,
     posts: [
-      { by: 'samuel', ago: 'This morning', text: 'Ice is coming in on the river behind our campus. Reminds me of the winter I learned to skate, badly, at 41.', more: 7 },
+      { by: 'samuel', ago: 'This morning', text: 'Ice is coming in on the river behind our campus. Reminds me of the winter I learned to skate, badly, at 41.', more: 7,
+        photo: 'post-river-ice.jpg', alt: 'Thin ice forming along a quiet river edged with bare trees on a winter morning' },
     ],
   },
   garage: {
-    name: 'Garage Talk', scope: 'campus', color: '#4B5D6B', letter: 'G',
+    name: 'Garage Talk', scope: 'campus', color: '#4B5D6B', icon: 'wrench', cover: 'cover-garage.jpg',
     about: 'Cars, engines and anything with a motor. We tinker, we talk, we drink too much coffee.',
     here: 8, across: null, members: ['ray', 'harold'],
     tag: 'Motorcycles',
     gathering: 'g-mustang',
     posts: [
-      { by: 'ray', ago: 'Yesterday', text: 'Carburetor’s off the Mustang. Anyone who knows a Holley 4150 by heart, I’ll trade you coffee.', more: 3 },
+      { by: 'ray', ago: 'Yesterday', text: 'Carburetor’s off the Mustang. Anyone who knows a Holley 4150 by heart, I’ll trade you coffee.', more: 3,
+        photo: 'post-mustang.jpg', alt: 'The open engine bay of a red 1967 Mustang with the carburetor removed' },
     ],
   },
   dogs: {
-    name: 'Dog People', scope: 'campus', color: '#9A6A2F', letter: 'D',
+    name: 'Dog People', scope: 'campus', color: '#9A6A2F', icon: 'paw', cover: 'cover-dogs.jpg',
     about: 'Dog owners, former dog owners and anyone who wants a dog to sit with for an afternoon.',
     here: 11, across: null, members: ['walt'],
     tag: 'Dogs',
     gathering: 'g-dogwalk',
     posts: [
-      { by: 'walt', ago: '4 hours ago', text: 'Biscuit has decided the courtyard fountain is his. Come say hello at 4.', more: 9 },
+      { by: 'walt', ago: '4 hours ago', text: 'Biscuit has decided the courtyard fountain is his. Come say hello at 4.', more: 9,
+        photo: 'post-biscuit.jpg', alt: 'A beagle sitting proudly on the edge of a courtyard fountain' },
     ],
   },
   stitch: {
-    name: 'Stitch & Chat', scope: 'campus', color: '#2E7D4F', letter: 'S',
+    name: 'Stitch & Chat', scope: 'campus', color: '#2E7D4F', icon: 'spool', cover: null,
     about: 'Quilting, knitting and mending. Bring a project or just come for the conversation.',
     here: 7, across: null, members: ['joan'], tag: 'Quilting', gathering: null,
-    posts: [{ by: 'joan', ago: '3 days ago', text: 'Square 9 of the 9-state quilt is done. Michigan, of course.', more: 5 }],
+    posts: [{ by: 'joan', ago: '3 days ago', text: 'Square 9 of the 9-state quilt is done. Michigan, of course.', more: 5,
+      photo: 'post-quilt.jpg', alt: 'A hand-stitched quilt square shaped like Michigan, in blues and greens' }],
   },
   walkers: {
-    name: 'Morning Walkers', scope: 'campus', color: '#6B5BA6', letter: 'M',
+    name: 'Morning Walkers', scope: 'campus', color: '#6B5BA6', icon: 'sun', cover: 'cover-walkers.jpg',
     about: 'Every day at 7:30, rain or shine (it’s Arizona, so shine). Meet at the front fountain.',
     here: 16, across: null, members: ['grace', 'walt'], tag: 'Walking', gathering: null,
     posts: [{ by: 'grace', ago: 'Today', text: 'Saw a roadrunner by the east gate. Walt says it was a quail. Walt is wrong.', more: 8 }],
   },
   mahjong: {
-    name: 'Mahjong Tuesdays', scope: 'campus', color: '#8E3B5A', letter: 'M',
+    name: 'Mahjong Tuesdays', scope: 'campus', color: '#8E3B5A', icon: 'tile', cover: null,
     about: 'Beginners welcome. Grace will teach you, whether you like it or not.',
     here: 10, across: null, members: ['grace'], tag: 'Games', gathering: null,
     posts: [{ by: 'grace', ago: '2 days ago', text: 'Two new tables this week. We need a fourth for table 3!', more: 2 }],
   },
   veterans: {
-    name: 'Veterans Coffee', scope: 'all', color: '#3D5A80', letter: 'V',
+    name: 'Veterans Coffee', scope: 'all', color: '#3D5A80', icon: 'flag', cover: null,
     about: 'Veterans and military families across Sunrise. Monthly video coffee, regional meetups twice a year.',
     here: 6, across: { members: 140, campuses: 40 }, members: ['harold', 'frank'], tag: 'Service', gathering: null,
     posts: [{ by: 'frank', ago: '1 week ago', text: 'Spring meetup will be in San Diego. Rooms are held at La Jolla for anyone flying in.', more: 12 }],
   },
   jazz: {
-    name: 'Jazz Listening Room', scope: 'all', color: '#5A6E2E', letter: 'J',
+    name: 'Jazz Listening Room', scope: 'all', color: '#5A6E2E', icon: 'music', cover: null,
     about: 'One record a week, listened to together on video, then argued about.',
     here: 2, across: { members: 54, campuses: 15 }, members: ['samuel'], tag: 'Music', gathering: null,
     posts: [{ by: 'samuel', ago: '5 days ago', text: 'This week: Kind of Blue, side one. Bring your strongest opinions.', more: 6 }],
@@ -194,24 +203,24 @@ const CIRCLES = {
 const GATHERINGS = {
   'g-potluck': {
     circle: 'supper', title: 'Potluck: dishes from where you grew up',
-    day: 'Thursday, Dec 10', time: '5:30 PM', campus: 'scottsdale',
-    place: 'Community kitchen, Building B', host: 'dolores', going: 11,
+    day: 'Thursday, Dec 10', mon: 'Dec', dnum: '10', time: '5:30 PM', campus: 'scottsdale',
+    place: 'Community kitchen, Building B', host: 'dolores', going: 11, who: ['dolores', 'joan', 'grace'],
   },
   'g-campfire': {
     circle: 'road', title: 'Great Lakes campfire night',
-    day: 'Saturday, Jan 16', time: '6:00 PM', campus: 'annarbor',
-    place: 'Courtyard fire pit', host: 'marion', going: 23,
+    day: 'Saturday, Jan 16', mon: 'Jan', dnum: '16', time: '6:00 PM', campus: 'annarbor',
+    place: 'Courtyard fire pit', host: 'marion', going: 23, who: ['marion', 'samuel', 'ray'],
     note: 'Residents from 6 campuses are coming. Guest suites are held for visitors.',
   },
   'g-mustang': {
     circle: 'garage', title: 'Carburetor day on Ray’s Mustang',
-    day: 'Saturday, Dec 12', time: '10:00 AM', campus: 'scottsdale',
-    place: 'Garage, level 1', host: 'ray', going: 6,
+    day: 'Saturday, Dec 12', mon: 'Dec', dnum: '12', time: '10:00 AM', campus: 'scottsdale',
+    place: 'Garage, level 1', host: 'ray', going: 6, who: ['ray', 'harold'],
   },
   'g-dogwalk': {
     circle: 'dogs', title: 'Afternoon dog walk',
-    day: 'Every day', time: '4:00 PM', campus: 'scottsdale',
-    place: 'Courtyard fountain', host: 'walt', going: 8,
+    day: 'Every day', mon: 'Daily', dnum: '4pm', time: '4:00 PM', campus: 'scottsdale',
+    place: 'Courtyard fountain', host: 'walt', going: 8, who: ['walt'],
   },
 };
 
@@ -223,16 +232,16 @@ const FAMILY = {
 
 const STAY_OPTIONS = {
   mi: [
-    { campus: 'annarbor', dist: '12 min from Sarah', room: 'Guest suite', price: 'Included', note: 'Uses 4 of your 8 guest nights this year' },
-    { campus: 'northville', dist: '28 min from Sarah', room: 'RV pad with hookups', price: '$35 / night', note: 'For residents who bring their own rig' },
-    { campus: 'bloomfield', dist: '45 min from Sarah', room: 'Guest suite', price: '$95 / night', note: '' },
+    { campus: 'annarbor', dist: '12 min from Sarah', room: 'Guest suite', photo: 'room-guest-suite.jpg', price: 'Included', note: 'Uses 4 of your 8 guest nights this year' },
+    { campus: 'northville', dist: '28 min from Sarah', room: 'RV pad with hookups', photo: 'room-rv-pad.jpg', price: '$35 / night', note: 'For residents who bring their own rig' },
+    { campus: 'bloomfield', dist: '45 min from Sarah', room: 'Guest suite', photo: 'room-guest-suite.jpg', price: '$95 / night', note: '' },
   ],
   tx: [
-    { campus: 'austin', dist: '15 min from Michael', room: 'Guest suite', price: 'Included', note: 'Uses 4 of your 8 guest nights this year' },
-    { campus: 'roundrock', dist: '30 min from Michael', room: 'Guest suite', price: '$85 / night', note: '' },
+    { campus: 'austin', dist: '15 min from Michael', room: 'Guest suite', photo: 'room-guest-suite.jpg', price: 'Included', note: 'Uses 4 of your 8 guest nights this year' },
+    { campus: 'roundrock', dist: '30 min from Michael', room: 'Guest suite', photo: 'room-guest-suite.jpg', price: '$85 / night', note: '' },
   ],
   ca: [
-    { campus: 'lajolla', dist: '10 min from Ruth', room: 'Guest suite', price: 'Included', note: 'Uses 4 of your 8 guest nights this year' },
+    { campus: 'lajolla', dist: '10 min from Ruth', room: 'Guest suite', photo: 'room-guest-suite.jpg', price: 'Included', note: 'Uses 4 of your 8 guest nights this year' },
   ],
 };
 

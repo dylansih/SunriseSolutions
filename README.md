@@ -1,6 +1,6 @@
 # Sunrise Circles, Swaps & Stays
 
-An interactive prototype of three solutions for **Sunrise Senior Living**, from a Stanford d.school needfinding project (DESIGN 131, Fall 2026) by Dylan Sih, Jacob Yu and Min Jung.
+An interactive prototype of three solutions for **Sunrise Senior Living**, from a Stanford d.school needfinding project (Fall 2026) by Dylan Sih, Jacob Yu and Min Jung.
 
 **Live prototype:** https://dylansih.github.io/SunriseSolutions/
 
@@ -11,7 +11,7 @@ These solutions are business models, not a digital product. They're shown as one
 | Solution | What Sunrise runs | Facet |
 | --- | --- | --- |
 | **Sunrise Circles** | Resident-led interest groups on every campus and across the whole Sunrise network, with staff help to turn them into real gatherings | Build relationships |
-| **Sunrise Swaps** | A transfer program between communities. Residents who want a change join a private list and a matching model finds swaps (including 3-way swaps), based on real feedback from the people who live there now | Maintain relationships |
+| **Sunrise Swaps** | A transfer program between communities. Residents who want a change join a private list and a matching model finds swaps (including multi-way swaps), based on real feedback from the people who live there now | Maintain relationships |
 | **Sunrise Stays** | A few guest rooms set aside at each campus, and Sunrise drivers between communities, so residents can stay near family and friends without staying under the same roof | Maintain relationships |
 
 ## Where it came from
@@ -29,6 +29,12 @@ The solutions are for every resident joining Sunrise, not only former RV travele
 - Tap targets of 56px or more, a labeled tab bar, and a "Back" button with words, not just an arrow
 - Few steps per task, ready-made date choices instead of a calendar picker, and one review screen with "Change" links
 - No swipe-only gestures, no hidden menus, high-contrast colors
+- Multi-step tasks (Stays, Swaps) are broken into short steps with a progress bar, and written answers come with tap-to-add starters
+- Gentle motion that turns off when the device's reduce-motion setting is on
+
+## Photos
+
+Post photos, circle covers and room photos load from `assets/photos/`. See [assets/photos/README.md](assets/photos/README.md) for file names and the prompts used to generate them. Missing images fall back gracefully.
 
 ## Running it
 
@@ -47,4 +53,5 @@ css/styles.css   all styles
 js/data.js       sample residents, circles, gatherings and campuses (all fictional)
 js/notes.js      "Behind this screen" notes (findings, needs and principles quoted from the final presentation)
 js/app.js        screens, navigation and interactions
+assets/photos/   post, circle cover and room photos
 ```
