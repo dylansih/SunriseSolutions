@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sunrise Circles, Swaps &amp; Stays · Prototype</title>
+  <meta name="description" content="Interactive prototype of Sunrise Circles, Swaps and Stays: a suite of social business models for Sunrise Senior Living, from a Stanford d.school needfinding study of RV travelers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="stage">
+    <aside class="side" aria-label="About this prototype">
+      <p class="kicker">Stanford d.school · DESIGN 131 · Sunrise Senior Living</p>
+      <h1 class="side-title">Sunrise Circles, Swaps &amp; Stays</h1>
+      <p class="side-intro">Three business models for Sunrise, shown here as one app so they're easy to picture. The real products are resident-led circles across campuses, a transfer program between communities, and guest rooms for short stays near family.</p>
+      <nav class="jump" aria-label="Jump to a solution">
+        <button data-jump="circles"><span class="jn">01</span>Circles</button>
+        <button data-jump="swaps"><span class="jn">02</span>Swaps</button>
+        <button data-jump="stays"><span class="jn">03</span>Stays</button>
+      </nav>
+      <div class="notes-wrap">
+        <p class="notes-title">Behind this screen</p>
+        <div id="notes" class="notes" aria-live="polite"></div>
+      </div>
+      <p class="side-foot">Research and synthesis: Dylan Sih, Jacob Yu, Min Jung. All people shown are fictional. <button class="link" data-reset>Reset prototype</button></p>
+    </aside>
+
+    <div class="device-wrap">
+      <div class="device">
+        <div class="island" aria-hidden="true"></div>
+        <div id="app" class="app" data-size="0">
+          <div class="status" aria-hidden="true"><span id="clock">9:41</span><span class="status-icons"><i></i><i></i><i></i></span></div>
+          <div id="screen" class="screen"></div>
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+          <nav class="tabbar" aria-label="Main">
+            <button data-tab="circles"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="10" r="5"/><circle cx="15.5" cy="10" r="5"/><circle cx="12" cy="15.5" r="5"/></svg><span>Circles</span></button>
+            <button data-tab="swaps"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 3 8l4 4"/><path d="M3 8h13"/><path d="m17 20 4-4-4-4"/><path d="M21 16H8"/></svg><span>Swaps</span></button>
+            <button data-tab="stays"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 9.5V20h5v-5h4v5h5V9.5"/></svg><span>Stays</span></button>
+            <button data-tab="me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.4-4 4.4-6 8-6s6.6 2 8 6"/></svg><span>Me</span></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/data.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
