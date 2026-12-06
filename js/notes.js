@@ -67,7 +67,7 @@ const NOTES = {
   },
   swaps: {
     solution: 'Sunrise Swaps', facet: 'Maintain',
-    lead: 'Most residents will never use Swaps. The benefit comes from knowing they could, which lowers the pressure to perform for neighbors and makes moving in feel lower-commitment.',
+    lead: 'Most residents will never use swaps. The benefit comes from knowing they could, which lowers the pressure to perform for neighbors. There is also a sense of discomfort when grappling with the idea that a retirement home is the last place that a resident will ever see, and simply having the ability to move – regardless of whether or not they use it – addresses that fear and makes moving in feel more comfortable.',
     needs: ['n2', 'n5'], principles: ['p4'],
     real: 'A transfer program across Sunrise communities. Residents who want a change join a private pool and a matching model looks for swaps, including multi-way swaps.',
     extra: 'For Sunrise, this targets the hardest part: getting people to move in earlier, not getting them to stay.',
